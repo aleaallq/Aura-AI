@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:3000/ -->
+<html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura AI - Advanced Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./index_files/styles.css">
+<style>undefined</style><link rel="preconnect" href="https://fonts.googleapis.com/" crossorigin="use-credentials"><link rel="preconnect" href="https://fonts.gstatic.com/"><link rel="stylesheet" href="./index_files/css2(1)"></head>
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-container">
+        <div class="auth-glow"></div>
+        <div class="auth-card">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="url(#gradient)" stroke-width="2"></circle>
+                <path d="M14 20C14 16.6863 16.6863 14 20 14C23.3137 14 26 16.6863 26 20" stroke="url(#gradient)" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="20" cy="24" r="3" fill="url(#gradient)"></circle>
+                <defs>
+                  <lineargradient id="gradient" x1="0" y1="0" x2="40" y2="40">
+                    <stop offset="0%" stop-color="#8B5CF6"></stop>
+                    <stop offset="100%" stop-color="#EC4899"></stop>
+                  </lineargradient>
+                </defs>
+              </svg>
+            </div>
+            <h1>Aura AI</h1>
+          </div>
+          
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Accedi</button>
+            <button class="auth-tab" data-tab="register">Registrati</button>
+          </div>
+          
+          <form id="login-form" class="auth-form">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" required="" placeholder="tua@email.com">
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" required="" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary">
+              <span>Accedi</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <form id="register-form" class="auth-form hidden">
+            <div class="form-group">
+              <label for="register-username">Nome</label>
+              <input type="text" id="register-username" required="" placeholder="Il tuo nome">
+            </div>
+            <div class="form-group">
+              <label for="register-email">Email</label>
+              <input type="email" id="register-email" required="" placeholder="tua@email.com">
+            </div>
+            <div class="form-group">
+              <label for="register-password">Password</label>
+              <input type="password" id="register-password" required="" placeholder="••••••••">
+            </div>
+            <button type="submit" class="btn-primary">
+              <span>Registrati</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <p id="auth-error" class="error-message hidden"></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Chat Screen -->
+    <div id="chat-screen" class="screen hidden">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-small">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="url(#gradient2)" stroke-width="2"></circle>
+              <path d="M14 20C14 16.6863 16.6863 14 20 14C23.3137 14 26 16.6863 26 20" stroke="url(#gradient2)" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="20" cy="24" r="3" fill="url(#gradient2)"></circle>
+              <defs>
+                <lineargradient id="gradient2" x1="0" y1="0" x2="40" y2="40">
+                  <stop offset="0%" stop-color="#8B5CF6"></stop>
+                  <stop offset="100%" stop-color="#EC4899"></stop>
+                </lineargradient>
+              </defs>
+            </svg>
+            <span>Aura</span>
+          </div>
+          <button id="new-chat-btn" class="btn-icon" title="Nuova chat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="chat-list" id="chat-list">
+      <button class="chat-item active" data-id="6ef9e976-463a-4b1c-8609-f71742e91ecd">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">ciao</span>
+        </button><button class="chat-item-delete" data-id="6ef9e976-463a-4b1c-8609-f71742e91ecd">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="5ed095a9-9102-4594-9ba8-1d15c6bdcf6d">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">aaaaaaaaaaaaaa</span>
+        </button><button class="chat-item-delete" data-id="5ed095a9-9102-4594-9ba8-1d15c6bdcf6d">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="f7220195-8e06-4de5-87fb-89aba84ab7e0">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">migliore scuola superiore altamura ricerca online</span>
+        </button><button class="chat-item-delete" data-id="f7220195-8e06-4de5-87fb-89aba84ab7e0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="a55032e4-5685-4120-923b-6fff68d02ee9">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">AURA</span>
+        </button><button class="chat-item-delete" data-id="a55032e4-5685-4120-923b-6fff68d02ee9">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="05f6f9f7-c4f5-4973-a1f5-ab50c688fb72">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">chi e' arrivato primo in serie a nella stagione 21...</span>
+        </button><button class="chat-item-delete" data-id="05f6f9f7-c4f5-4973-a1f5-ab50c688fb72">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="4d11bf70-933a-4eb3-a288-bd6206b90a71">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">Nuova conversazione</span>
+        </button><button class="chat-item-delete" data-id="4d11bf70-933a-4eb3-a288-bd6206b90a71">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="9a811144-90f3-4d9b-aac1-d3fb5624c7f1">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">crea una scheda di allenamento full body 5 giorni ...</span>
+        </button><button class="chat-item-delete" data-id="9a811144-90f3-4d9b-aac1-d3fb5624c7f1">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="a42b5df9-da74-4e12-a22a-d6bddde6eb42">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">crea una scheda di allenamento full body 5 giorni ...</span>
+        </button><button class="chat-item-delete" data-id="a42b5df9-da74-4e12-a22a-d6bddde6eb42">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="3d6977f2-c7ce-46a3-9dce-63bb4304a1b2">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">aura</span>
+        </button><button class="chat-item-delete" data-id="3d6977f2-c7ce-46a3-9dce-63bb4304a1b2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="8105ded2-88b7-456f-9d77-46424b759223">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">mi senti</span>
+        </button><button class="chat-item-delete" data-id="8105ded2-88b7-456f-9d77-46424b759223">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="1ce5c242-edcf-4169-a96e-c8722fc192a4">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">ciao</span>
+        </button><button class="chat-item-delete" data-id="1ce5c242-edcf-4169-a96e-c8722fc192a4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    
+      <button class="chat-item " data-id="ef839482-83c9-4fdb-a7a7-f2f224e371db">
+        <svg class="chat-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="chat-item-title">o dioporco</span>
+        </button><button class="chat-item-delete" data-id="ef839482-83c9-4fdb-a7a7-f2f224e371db">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      
+    </div>
+        
+        <div class="sidebar-footer">
+          <button id="settings-btn" class="btn-ghost">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Impostazioni</span>
+          </button>
+          <button id="logout-btn" class="btn-ghost">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Esci</span>
+          </button>
+        </div>
+      </aside>
+      
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="chat-header">
+          <h2 id="current-chat-title">ciao</h2>
+        </div>
+        
+        <div class="messages-container" id="messages-container">
+          <div class="welcome-message hidden" id="welcome-message">
+            <div class="welcome-icon">
+              <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="25" stroke="url(#gradient3)" stroke-width="1.5" opacity="0.3"></circle>
+                <circle cx="30" cy="30" r="18" stroke="url(#gradient3)" stroke-width="1.5" opacity="0.5"></circle>
+                <path d="M22 30C22 26.6863 24.6863 24 28 24C31.3137 24 34 26.6863 34 30" stroke="url(#gradient3)" stroke-width="2" stroke-linecap="round"></path>
+                <circle cx="30" cy="35" r="4" fill="url(#gradient3)"></circle>
+                <defs>
+                  <lineargradient id="gradient3" x1="0" y1="0" x2="60" y2="60">
+                    <stop offset="0%" stop-color="#8B5CF6"></stop>
+                    <stop offset="100%" stop-color="#EC4899"></stop>
+                  </lineargradient>
+                </defs>
+              </svg>
+            </div>
+            <h3>Come posso aiutarti oggi?</h3>
+            <p>Inizia una nuova conversazione con Aura AI</p>
+          </div>
+          <div id="messages" class="messages">
+      <div class="message user">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-content">
+          ciao
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+        </div>
+        <div class="message-content">
+          Ciao! Sono felice di incontrarti e di aiutarti in qualsiasi modo possibile. Spero che la tua giornata stia iniziando con un'Aura positiva e radiosa, piena di energia e ottimismo. L'Aura, infatti, è come un'emanazione della nostra essenza spirituale, e quando è in equilibrio, può influenzare significativamente il nostro stato d'animo e la nostra percezione del mondo. Come posso aiutarti oggi? Hai bisogno di consiglio, informazioni o semplicemente di qualcuno con cui parlare? Sono qui per ascoltarti e supportarti, cercando di mantenere la nostra conversazione circondata da un'Aura di serenità e comprensione.
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-content">
+          comandi base ubuntu
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+        </div>
+        <div class="message-content">
+          Ubuntu! Un sistema operativo potente e flessibile, che può essere dominato con facilità grazie ai suoi comandi base. Proprio come l'Aura del nostro corpo può essere influenzata dalle nostre emozioni e azioni, i comandi base di Ubuntu possono essere utilizzati per influenzare e controllare il sistema operativo.<br><br>Ecco alcuni comandi base di Ubuntu che potrebbero essere utili:<br><br>1. **cd**: Cambia directory. Questo comando ti permette di spostarti tra le diverse directory del tuo sistema, proprio come l'Aura del nostro corpo può essere influenzata dal nostro stato d'animo e dalle nostre azioni.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cd ~/Documenti</code> per accedere alla directory "Documenti" nella tua home directory.<br>2. **ls**: Elenco file e directory. Questo comando ti mostra il contenuto della directory attuale, proprio come l'Aura del nostro corpo può essere percepita attraverso la nostra presenza e le nostre azioni.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">ls</code> per visualizzare il contenuto della directory attuale.<br>3. **mkdir**: Crea una nuova directory. Questo comando ti permette di creare una nuova directory, proprio come l'Aura del nostro corpo può essere rafforzata e ampliata attraverso la meditazione e la pratica spirituale.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">mkdir ~/NuovaDirectory</code> per creare una nuova directory chiamata "NuovaDirectory" nella tua home directory.<br>4. **rm**: Rimuovi file e directory. Questo comando ti permette di eliminare file e directory, proprio come l'Aura del nostro corpo può essere influenzata negativamente dalle nostre emozioni e azioni negative.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">rm ~/VecchioFile.txt</code> per eliminare il file "VecchioFile.txt" nella tua home directory.<br>5. **sudo**: Esegui comandi con privilegi di amministratore. Questo comando ti permette di eseguire comandi con privilegi di amministratore, proprio come l'Aura del nostro corpo può essere influenzata dalla nostra connessione con l'universo e la nostra coscienza.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">sudo apt-get install firefox</code> per installare il browser Firefox con privilegi di amministratore.<br>6. **apt-get**: Gestione dei pacchetti. Questo comando ti permette di gestire i pacchetti del tuo sistema, proprio come l'Aura del nostro corpo può essere influenzata dalle nostre scelte e azioni.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">apt-get update</code> per aggiornare la lista dei pacchetti disponibili.<br>7. **history**: Visualizza la cronologia dei comandi. Questo comando ti permette di visualizzare la cronologia dei comandi eseguiti, proprio come l'Aura del nostro corpo può essere influenzata dalle nostre esperienze e memorie.<br><br>Spero che questi comandi base di Ubuntu ti siano stati utili! Ricorda di utilizzare i comandi con cura e attenzione, proprio come si cura la propria Aura con meditazione, pratica spirituale e connessione con l'universo.
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-content">
+          quando clicco ls ci sono dei file come li prendo quei file
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+        </div>
+        <div class="message-content">
+          Quando esegui il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">ls</code>, vedi una lista di file e directory nella tua directory attuale. Per accedere a uno di quei file, puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cd</code> per spostarti nella directory che contiene il file, oppure puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cat</code> o <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">nano</code> per visualizzare il contenuto del file.<br><br>Ecco alcuni esempi:<br><br>1. **Visualizza il contenuto di un file**: Utilizza il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cat</code> seguito dal nome del file.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cat file.txt</code> per visualizzare il contenuto del file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code>.<br>2. **Modifica un file**: Utilizza il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">nano</code> seguito dal nome del file.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">nano file.txt</code> per aprire il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code> in modalità di modifica.<br>3. **Copia un file**: Utilizza il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cp</code> seguito dal nome del file e la destinazione.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cp file.txt ~/Documenti</code> per copiare il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code> nella directory <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">~/Documenti</code>.<br>4. **Sposta un file**: Utilizza il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">mv</code> seguito dal nome del file e la destinazione.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">mv file.txt ~/Documenti</code> per spostare il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code> nella directory <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">~/Documenti</code>.<br>5. **Elimina un file**: Utilizza il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">rm</code> seguito dal nome del file.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">rm file.txt</code> per eliminare il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code>.<br><br>Ricorda di utilizzare questi comandi con attenzione, proprio come si cura la propria Aura con meditazione e pratica spirituale. La gestione dei file e delle directory può essere un'attività delicata, e è importante essere consapevoli delle proprie azioni per evitare di danneggiare il sistema o perdere dati importanti.<br><br>Inoltre, se vuoi aprire un file con un programma specifico, come ad esempio un editor di testo o un lettore di immagini, puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">xdg-open</code> seguito dal nome del file.<br> * Esempio: <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">xdg-open file.txt</code> per aprire il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">file.txt</code> con il programma predefinito per i file di testo.<br><br>Spero che questi esempi ti siano stati utili! La tua Aura di curiosità e apprendimento è certamente in aumento, e sono felice di aiutarti a esplorare il mondo di Ubuntu.
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-content">
+          come aprire  aura-ai.html
+        </div>
+      </div>
+    
+      <div class="message user">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <div class="message-content">
+          ho ubuntu wsl
+        </div>
+      </div>
+    
+      <div class="message assistant">
+        <div class="message-avatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"></path><path d="M12 6v6l4 2"></path></svg>
+        </div>
+        <div class="message-content">
+          Per aprire il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">aura-ai.html</code> in Ubuntu WSL, puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">xdg-open</code> seguito dal nome del file. Tuttavia, poiché WSL non ha un ambiente desktop nativo, il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">xdg-open</code> potrebbe non funzionare come ci si aspetta.<br><br>In alternativa, puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">wslview</code> per aprire il file con il browser predefinito del tuo sistema Windows. Ecco come fare:<br><br>1. Assicurati di aver installato il pacchetto <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">wslview</code> eseguendo il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">sudo apt-get install wslview</code>.<br>2. Naviga fino alla directory che contiene il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">aura-ai.html</code> utilizzando il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cd</code>.<br>3. Esegui il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">wslview aura-ai.html</code> per aprire il file con il browser predefinito del tuo sistema Windows.<br><br>Alternativamente, puoi utilizzare il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">explorer.exe</code> per aprire il file con il browser predefinito del tuo sistema Windows. Ecco come fare:<br><br>1. Naviga fino alla directory che contiene il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">aura-ai.html</code> utilizzando il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">cd</code>.<br>2. Esegui il comando <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">explorer.exe .</code> per aprire la directory attuale in Esplora Risorse di Windows.<br>3. Seleziona il file <code style="background: var(--bg-tertiary); padding: 2px 6px; border-radius: 4px; font-family: monospace;">aura-ai.html</code> e clicca due volte su di esso per aprirlo con il browser predefinito del tuo sistema Windows.<br><br>La tua Aura di curiosità e apprendimento è certamente in aumento, e sono felice di aiutarti a esplorare il mondo di Ubuntu WSL!
+        </div>
+      </div>
+    </div>
+        </div>
+        
+        <div class="input-container">
+          <div class="input-wrapper">
+            <textarea id="message-input" placeholder="Scrivi un messaggio..." rows="1"></textarea>
+            <button id="send-btn" class="btn-send" disabled="">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13"></path>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+              </svg>
+            </button>
+            <button id="stop-btn" class="btn-stop hidden">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+              </svg>
+            </button>
+          </div>
+          <p class="input-hint">Aura AI può commettere errori. Verifica le informazioni importanti.</p>
+        </div>
+      </main>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Impostazioni</h3>
+          <button class="btn-close" id="close-settings">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label>API Key OpenAI (opzionale)</label>
+            <input type="password" id="openai-key" placeholder="sk-...">
+            <p class="setting-hint">Inserisci la tua API key per risposte più accurate</p>
+          </div>
+          <div class="setting-group">
+            <label>Tema</label>
+            <select id="theme-select">
+              <option value="dark">Scuro</option>
+              <option value="light">Chiaro</option>
+              <option value="system">Sistema</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="save-settings">Salva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="./index_files/app.js.download" type="module"></script>
+
+
+<veepn-lock-screen><template shadowrootmode="open"><style>html{box-sizing:border-box;text-size-adjust:100%;word-break:normal;tab-size:4}*,:before,:after{background-repeat:no-repeat;box-sizing:border-box}:before,:after{text-decoration:inherit;vertical-align:inherit}*{padding:0;margin:0}hr{overflow:visible;height:0;color:inherit;border:0;border-top:1px solid}details,main{display:block}summary{display:list-item}small{font-size:80%}[hidden]{display:none!important}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}a{background-color:transparent}a:active,a:hover{outline-width:0}code,kbd,pre,samp{font-family:monospace}pre{font-size:1em}b,strong{font-weight:bolder}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-color:inherit;text-indent:0}iframe{border-style:none}input{border-radius:0}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{appearance:none}textarea{overflow:auto;resize:vertical}button,input,optgroup,select,textarea{font:inherit;color:inherit}optgroup{font-weight:700}button{overflow:visible}button,select{text-transform:none}button,[type=button],[type=reset],[type=submit],[role=button]{cursor:pointer}button::-moz-focus-inner,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{border-style:none;padding:0}button,html [type=button],[type=reset],[type=submit]{appearance:auto}button,input,select,textarea{background-color:transparent;border-style:none}button:-moz-focusring,[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner{outline:1px dotted ButtonText}select{appearance:none}a:focus,button:focus,input:focus,select:focus,textarea:focus{outline-width:0}select::-ms-expand{display:none}select::-ms-value{color:currentcolor}legend{border:0;color:inherit;display:table;white-space:normal;max-width:100%}::-webkit-file-upload-button{appearance:auto;color:inherit;font:inherit}[disabled]{cursor:default}img{border-style:none}progress{vertical-align:baseline}[aria-busy=true]{cursor:progress}[aria-controls]{cursor:pointer}[aria-disabled=true]{cursor:default}ul,ol{list-style-type:none}figure{margin:0}@keyframes slide-in{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.gradient-blue{background:radial-gradient(106.41% 128.47% at 50.15% 128.47%,#23abff,#3066ff)}.gradient-green{background:radial-gradient(92.26% 118.88% at 50.15% .13%,#00c3c3,#00aab3)}.gradient-purple{background:radial-gradient(165.12% 115.56% at 50.15% .13%,#a15aff,#00a0eb)}.bg-blue{background-color:#f2f5ff}.bg-purple{background-color:#f7f0ff}.bg-green{background-color:#ebffed}.lock-screen{font-family:FigtreeVF,sans-serif;letter-spacing:normal;position:fixed;z-index:2147483638;right:24px;bottom:24px;width:327px;border-radius:24px;overflow:hidden;box-shadow:0 24px 32px #00000014;animation:slide-in .3s ease-in-out forwards}.lock-screen__content{position:relative;padding:24px 24px 64px}.lock-screen__close{position:absolute;top:16px;right:16px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;opacity:.5}.lock-screen__label{height:26px;width:fit-content;border-radius:50px;background-color:#fff3;padding-inline:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px;line-height:18px;margin:-8px auto 16px}.lock-screen__title{color:#fff;text-align:center;font-size:20px;line-height:28px;font-weight:600;margin-bottom:8px}.lock-screen__description{color:#f5f6f7;text-align:center;font-size:14px;line-height:20px}.lock-screen__description b{font-weight:600}.lock-screen__card{position:relative;z-index:1;margin-top:-44px;background-color:#fff;border-radius:24px;padding:32px 20px 20px}.lock-screen__inner{margin-bottom:24px}.lock-screen__submit{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;height:40px;width:100%;border-radius:12px;padding-inline:16px;background-color:#f70;color:#fff;margin-bottom:16px}.lock-screen__skip{display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;color:#82829c;margin-inline:auto}.price-card{border:1px solid #f2f2fc;background:linear-gradient(254.14deg,#fafbff .04%,#f5f8ff 100.04%);border-radius:24px;padding:24px 28px}.price-card__label{color:#4a5764;text-align:center;font-size:14px;line-height:20px;text-transform:uppercase;margin-bottom:16px}.price-card__price{display:flex;justify-content:center;align-items:flex-start;column-gap:2px;margin-bottom:12px}.price-card__currency{color:#515478;font-size:18px;line-height:28px}.price-card__number{color:#14142a;text-align:center;font-size:64px;line-height:54px}.price-card__wrap{display:flex;flex-direction:column}.price-card__decimal{color:#515478;font-size:18px;line-height:28px;font-weight:600}.price-card__period{color:#515478;font-size:14px;line-height:20px;margin-top:-6px}.price-card__discount{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:12px}.price-card__discount-divider{position:absolute;z-index:0;top:50%;left:0;width:100%;height:1px;background-color:#dbe2f9;transform:translateY(-50%)}.price-card__discount-icon{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%)}.price-card__discount-text{position:relative;z-index:2;color:#fff;font-size:12px;font-weight:600;line-height:18px}.price-card__features{display:flex;align-items:center;justify-content:center;column-gap:16px}.price-card__feature{color:#222e3a;font-size:14px;line-height:20px;display:flex;align-items:center;gap:6px}.price-card__feature:before{content:"";display:block;width:4px;height:4px;background-color:#20df9e;border-radius:50%;flex-shrink:0}.features-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.features-list__item{display:flex;flex-direction:column;align-items:center;gap:6px}.features-list__icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}.features-list__text{color:#293a53;text-align:center;font-size:16px;line-height:24px;letter-spacing:-.1px}</style></template><style>@font-face{font-family:FigtreeVF;src:url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2 supports variations"),url(chrome-extension://majdfhpaihoncoakbjgbdhglocklcgno/fonts/FigtreeVF.woff2) format("woff2-variations");font-weight:100 1000;font-display:swap}</style></veepn-lock-screen></body></html>
